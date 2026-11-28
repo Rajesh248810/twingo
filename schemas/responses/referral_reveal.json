@@ -1,0 +1,17 @@
+{
+  "type": "object",
+  "properties": {
+    "statusCode": { "type": "integer" },
+    "data": {
+      "type": "object",
+      "properties": {
+        "error_data": {
+          "type": "object",
+          "properties": {
+            "title": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}

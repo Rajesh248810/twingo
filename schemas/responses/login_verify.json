@@ -1,0 +1,14 @@
+{
+  "type": "object",
+  "properties": {
+    "statusCode": { "type": "integer", "example": 0 },
+    "statusMessage": { "type": "string" },
+    "tid": { "type": "string" },
+    "data": {
+      "type": "object",
+      "properties": {
+        "tid": { "type": "string" }
+      }
+    }
+  }
+}

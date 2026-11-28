@@ -1,0 +1,9 @@
+{
+  "type": "object",
+  "required": ["mobile", "otp", "deviceId"],
+  "properties": {
+    "mobile": { "type": "string", "example": "9876543210" },
+    "otp": { "type": "string", "example": "123456" },
+    "deviceId": { "type": "string", "example": "747adecfbad99360" }
+  }
+}

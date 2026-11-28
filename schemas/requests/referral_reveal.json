@@ -1,0 +1,8 @@
+{
+  "type": "object",
+  "required": ["campaign_id", "referral_code"],
+  "properties": {
+    "campaign_id": { "type": "string", "example": "ToingCampaign" },
+    "referral_code": { "type": "string", "example": "113CEF81" }
+  }
+}

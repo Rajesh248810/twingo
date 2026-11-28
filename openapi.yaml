@@ -1,0 +1,449 @@
+openapi: "3.1.0"
+info:
+  title: "Official Toing App API (in.swiggy.android.toing)"
+  version: "4.122.0"
+  description: |
+    Official API specification extracted via static JADX analysis of the official Toing Android APK (`in.swiggy.android.toing`, v4.122.0, versionCode 1895) and verified against `newfile.py`.
+
+    **Key Architectural Finding:**
+    Toing runs on Swiggy's unified Android networking stack, identified by:
+    - `x-channel: toing-app`
+    - `category: food`
+    - `user-agent: Swiggy-Android`
+    - `app-version: 4.122.0` (`version-code: 1895`)
+
+servers:
+  - url: "https://profile.swiggy.com"
+    description: "Auth, OTP, Profile, Referral, App Config"
+  - url: "https://disc.swiggy.com"
+    description: "Discovery, Home, Search, Menu, Offers, Scratch Cards, Tracking"
+  - url: "https://maps.swiggy.com"
+    description: "Addresses, Place Autocomplete, Reverse Geocoding"
+  - url: "https://payments.swiggy.com"
+    description: "Payments, Juspay, Order Confirmation, Refunds"
+  - url: "https://www.swiggy.com"
+    description: "Cart, Order History, Cancellation, Help Center"
+  - url: "https://tns.swiggy.com"
+    description: "Trust & Safety / Device Fingerprinting"
+  - url: "https://spns.swiggy.com"
+    description: "Push Notifications & Analytics"
+
+components:
+  securitySchemes:
+    TidAuth:
+      type: apiKey
+      in: header
+      name: tid
+      description: "Swiggy JWT session token (returned in response headers / JSON on login)"
+    SidAuth:
+      type: apiKey
+      in: header
+      name: sid
+      description: "Swiggy session ID"
+    AwsWafToken:
+      type: apiKey
+      in: header
+      name: x-aws-waf-token
+      description: "AWS WAF Mobile SDK token required on protected endpoints"
+
+security:
+  - TidAuth: []
+    SidAuth: []
+    AwsWafToken: []
+
+paths:
+  # ─── AUTHENTICATION ────────────────────────────────────────────────────────
+  /api/v2/app/login_check:
+    get:
+      tags: [Authentication]
+      summary: "Check if mobile is registered"
+      parameters:
+        - { name: mobile, in: query, required: true, schema: { type: string } }
+      responses:
+        "200": { description: "Login check result" }
+
+  /api/v3/app/sms_otp:
+    get:
+      tags: [Authentication]
+      summary: "Send SMS OTP (IRequestOtpApi)"
+      description: "Sends SMS OTP and returns fresh `tid` and `sid` in response headers."
+      parameters:
+        - { name: mobile, in: query, required: true, schema: { type: string, example: "9876543210" } }
+      responses:
+        "200": { description: "OTP sent" }
+
+  /api/v3/app/whatsapp_otp:
+    post:
+      tags: [Authentication]
+      summary: "Send WhatsApp OTP (IRequestOtpApi)"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                mobile: { type: string }
+      responses:
+        "200": { description: "WhatsApp OTP sent" }
+
+  /api/v3/app/request_call_verification:
+    post:
+      tags: [Authentication]
+      summary: "Request call OTP verification (IRequestOtpApi)"
+      responses:
+        "200": { description: "Call initiated" }
+
+  /api/v3/app/login/verify:
+    post:
+      tags: [Authentication]
+      summary: "Verify OTP and login (IOtpVerifyApi)"
+      parameters:
+        - { name: otp_source, in: query, required: true, schema: { type: string, example: "Sms-manual" } }
+        - { name: manufacturer, in: header, schema: { type: string } }
+        - { name: model-name, in: header, schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [mobile, otp, deviceId]
+              properties:
+                mobile: { type: string, example: "9876543210" }
+                otp: { type: string, example: "123456" }
+                deviceId: { type: string, example: "747adecfbad99360" }
+      responses:
+        "200": { description: "Authenticated; returns new tid in body/headers" }
+
+  /api/v3/app/signup:
+    post:
+      tags: [Authentication]
+      summary: "Complete signup for new user (ISignUpApi)"
+      responses:
+        "200": { description: "User created" }
+
+  /v1/token/refresh:
+    post:
+      tags: [Session]
+      summary: "Refresh Ozone token (IOzoneApi)"
+      responses:
+        "200": { description: "Refreshed token" }
+
+  /v1/accounts/signInWithTID:
+    post:
+      tags: [Session]
+      summary: "Sign in using TID (IOzoneApi)"
+      responses:
+        "200": { description: "Signed in" }
+
+  /api/v1/app/logout:
+    post:
+      tags: [Authentication]
+      summary: "Logout current session"
+      responses:
+        "200": { description: "Logged out" }
+
+  # ─── USER PROFILE & ADDRESSES ──────────────────────────────────────────────
+  /api/v4/user/profile:
+    get:
+      tags: [User Profile]
+      summary: "Get user profile (IProfileApi)"
+      parameters:
+        - { name: silentSession, in: query, schema: { type: boolean } }
+        - { name: optionalKeys, in: query, schema: { type: string } }
+      responses:
+        "200": { description: "User profile" }
+
+  /api/v1/user/profile:
+    put:
+      tags: [User Profile]
+      summary: "Update user profile"
+      responses:
+        "200": { description: "Updated" }
+
+  /api/v1/getUserConsent:
+    get:
+      tags: [User Profile]
+      summary: "Get user consent preferences (IUserConsentAPI)"
+      responses:
+        "200": { description: "Consent settings" }
+
+  /api/v1/userConsent:
+    put:
+      tags: [User Profile]
+      summary: "Update user consent preferences (IUserConsentAPI)"
+      responses:
+        "200": { description: "Updated" }
+
+  /addresses/v1/all:
+    get:
+      tags: [Addresses]
+      summary: "List all saved addresses (IAddressMapsJsonApi)"
+      parameters:
+        - { name: client_id, in: query, schema: { type: string, default: "android-consumer-app" } }
+      responses:
+        "200": { description: "Address list" }
+
+  /addresses/v1:
+    post:
+      tags: [Addresses]
+      summary: "Create address (IAddressMapsJsonApi)"
+      responses:
+        "200": { description: "Address created" }
+    put:
+      tags: [Addresses]
+      summary: "Update address (IAddressMapsJsonApi)"
+      responses:
+        "200": { description: "Address updated" }
+
+  /address/recommend:
+    get:
+      tags: [Addresses]
+      summary: "Reverse geocode / recommend address (IRecommendsApi)"
+      responses:
+        "200": { description: "Recommended address" }
+
+  /place/autocomplete:
+    get:
+      tags: [Addresses]
+      summary: "Place autocomplete (ISwiggyPlacesSearchAPI)"
+      responses:
+        "200": { description: "Place predictions" }
+
+  # ─── REFERRAL & REWARDS ────────────────────────────────────────────────────
+  /api/v1/referral/reveal:
+    post:
+      tags: [Referral & Rewards]
+      summary: "Reveal / claim referral offer (IGiftRevealApi)"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                campaign_id: { type: string, example: "ToingCampaign" }
+                referral_code: { type: string, example: "113CEF81" }
+      responses:
+        "200": { description: "Referral claim result" }
+
+  /api/v1/referral/intrigue:
+    post:
+      tags: [Referral & Rewards]
+      summary: "Pre-reveal referral intrigue (IGiftIntrigueApi)"
+      responses:
+        "200": { description: "Intrigue payload" }
+
+  /api/v1/referrer/check:
+    get:
+      tags: [Referral & Rewards]
+      summary: "Check referral eligibility (IReferralApi)"
+      responses:
+        "200": { description: "Eligibility status" }
+
+  /api/v2/referrer/landing:
+    post:
+      tags: [Referral & Rewards]
+      summary: "Get referral landing data (IReferralApi)"
+      responses:
+        "200": { description: "Landing data" }
+
+  /api/v1/referral/validity:
+    post:
+      tags: [Referral & Rewards]
+      summary: "Renew expiry coupon (IReferralApi)"
+      responses:
+        "200": { description: "Coupon validity renewed" }
+
+  /api/v1/scratch-card/assign:
+    post:
+      tags: [Referral & Rewards]
+      summary: "Assign scratch card reward (IRewardOfferApi)"
+      responses:
+        "200": { description: "Assigned" }
+
+  /api/v1/scratch-card/unlock:
+    post:
+      tags: [Referral & Rewards]
+      summary: "Unlock scratch card reward (IRewardOfferApi)"
+      responses:
+        "200": { description: "Unlocked reward" }
+
+  # ─── FOOD, RESTAURANTS & MENU ──────────────────────────────────────────────
+  /api/v2/launch:
+    post:
+      tags: [Restaurants & Menu]
+      summary: "App launch discovery payload"
+      responses:
+        "200": { description: "Launch data" }
+
+  /api/v2/home/json:
+    get:
+      tags: [Restaurants & Menu]
+      summary: "Home restaurant listing (IDiscoveryJsonApi)"
+      responses:
+        "200": { description: "Home widgets & restaurants" }
+
+  /api/v3/json/search/{tabId}:
+    post:
+      tags: [Restaurants & Menu]
+      summary: "Search restaurants & dishes (ISearchResultsJsonApi)"
+      parameters:
+        - { name: tabId, in: path, required: true, schema: { type: string, example: "FOOD" } }
+      responses:
+        "200": { description: "Search results" }
+
+  /api/v1/json/auto-suggest/{tabId}:
+    post:
+      tags: [Restaurants & Menu]
+      summary: "Search auto-suggest (ISearchSuggestionsJsonApi)"
+      parameters:
+        - { name: tabId, in: path, required: true, schema: { type: string, example: "FOOD" } }
+      responses:
+        "200": { description: "Suggestions" }
+
+  /api/v2/menu/{restaurantId}:
+    post:
+      tags: [Restaurants & Menu]
+      summary: "Get restaurant menu (IMenuListingAPI)"
+      parameters:
+        - { name: restaurantId, in: path, required: true, schema: { type: string } }
+      responses:
+        "200": { description: "Menu widgets" }
+
+  /api/v2/dynamicmenu/{restaurantId}:
+    post:
+      tags: [Restaurants & Menu]
+      summary: "Get dynamic restaurant menu (IMenuListingAPI)"
+      parameters:
+        - { name: restaurantId, in: path, required: true, schema: { type: string } }
+      responses:
+        "200": { description: "Dynamic menu" }
+
+  /api/v1/menu/search/json:
+    post:
+      tags: [Restaurants & Menu]
+      summary: "Search within menu (IMenuListingAPI)"
+      responses:
+        "200": { description: "Matching menu items" }
+
+  # ─── CART & CHECKOUT ───────────────────────────────────────────────────────
+  /api/v2/cart/client/update:
+    post:
+      tags: [Cart & Checkout]
+      summary: "Update cart & calculate bill (ICheckoutClientCartApi)"
+      responses:
+        "200": { description: "Updated cart & bill breakdown" }
+
+  /api/v2/cart/client/check_totals:
+    post:
+      tags: [Cart & Checkout]
+      summary: "Check cart totals (ICheckoutClientCartApi)"
+      responses:
+        "200": { description: "Cart totals" }
+
+  /api/v2/cart/client/flush:
+    delete:
+      tags: [Cart & Checkout]
+      summary: "Clear cart"
+      responses:
+        "200": { description: "Cart cleared" }
+
+  /api/v2/offer/json:
+    get:
+      tags: [Cart & Checkout]
+      summary: "List offers & coupons (IOfferV2API)"
+      responses:
+        "200": { description: "Available offers" }
+
+  # ─── ORDERS & PAYMENTS ─────────────────────────────────────────────────────
+  /api/v2/order/confirm:
+    post:
+      tags: [Orders & Payments]
+      summary: "Confirm order (IPaymentApi)"
+      parameters:
+        - { name: order_id, in: query, required: true, schema: { type: string } }
+        - { name: retry_attempt, in: query, schema: { type: string, default: "0" } }
+      responses:
+        "200": { description: "Order confirmed" }
+
+  /api/v3/juspay/get-customer-auth-token:
+    get:
+      tags: [Orders & Payments]
+      summary: "Get Juspay SDK customer auth token (IPaymentV2Api)"
+      responses:
+        "200": { description: "Juspay auth token" }
+
+  /api/v1/payment/presentation/client/callback/confirmTransaction:
+    post:
+      tags: [Orders & Payments]
+      summary: "Payment transaction callback (IDashPaymentApi)"
+      responses:
+        "200": { description: "Transaction confirmed" }
+
+  /api/v1/json/account/orders:
+    get:
+      tags: [Orders & Payments]
+      summary: "Get order history (IOrderHistoryJsonAPI)"
+      parameters:
+        - { name: order_count, in: query, schema: { type: integer, default: 10 } }
+        - { name: order_id, in: query, schema: { type: string } }
+      responses:
+        "200": { description: "Order history" }
+
+  /api/v2/json/track/card:
+    post:
+      tags: [Orders & Payments]
+      summary: "Live order tracking card"
+      responses:
+        "200": { description: "Tracking status" }
+
+  /v1/cancel-only/order/{orderId}:
+    put:
+      tags: [Orders & Payments]
+      summary: "Cancel order (ICancelOnlyApi)"
+      parameters:
+        - { name: orderId, in: path, required: true, schema: { type: string } }
+      responses:
+        "200": { description: "Order cancelled" }
+
+  /checkout-service/external/order/{orderId}/refundStatus:
+    get:
+      tags: [Orders & Payments]
+      summary: "Check refund status (IRefundDetailsApi)"
+      parameters:
+        - { name: orderId, in: path, required: true, schema: { type: string } }
+      responses:
+        "200": { description: "Refund status" }
+
+  # ─── APPLICATION SERVICES ──────────────────────────────────────────────────
+  /api/v1/config/settings:
+    post:
+      tags: [Application Services]
+      summary: "Get app configuration (ISettingsApi)"
+      responses:
+        "200": { description: "App config" }
+
+  /api/v1/location_based_features:
+    get:
+      tags: [Application Services]
+      summary: "Check serviceability & location features (ILocationBasedFeatureAPI)"
+      responses:
+        "200": { description: "Serviceability info" }
+
+  /api/v2/fetchNotification:
+    get:
+      tags: [Application Services]
+      summary: "Fetch in-app notifications"
+      responses:
+        "200": { description: "Notifications" }
+
+  /api/v4/help/conversations:
+    get:
+      tags: [Application Services]
+      summary: "Customer support conversations (IChatV2Api)"
+      parameters:
+        - { name: conversationStatus, in: query, schema: { type: string, default: "open" } }
+      responses:
+        "200": { description: "Support conversations" }

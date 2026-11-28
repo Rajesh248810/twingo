@@ -1,0 +1,4780 @@
+{
+  "info": {
+    "name": "Official Toing App API (in.swiggy.android.toing v4.122.0)",
+    "description": "Official Toing Android App API extracted via JADX static analysis of in.swiggy.android.toing v4.122.0 (versionCode 1895).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Authentication & Session",
+      "item": [
+        {
+          "name": "Login Check",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "user-agent",
+                "value": "Swiggy-Android"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "accept",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "x-channel",
+                "value": "toing-app"
+              },
+              {
+                "key": "category",
+                "value": "food"
+              },
+              {
+                "key": "app-version",
+                "value": "4.122.0"
+              },
+              {
+                "key": "version-code",
+                "value": "1895"
+              },
+              {
+                "key": "os-version",
+                "value": "17"
+              },
+              {
+                "key": "pl-version",
+                "value": "148"
+              },
+              {
+                "key": "latitude",
+                "value": "{{lat}}"
+              },
+              {
+                "key": "longitude",
+                "value": "{{lng}}"
+              },
+              {
+                "key": "tid",
+                "value": "{{tid}}"
+              },
+              {
+                "key": "sid",
+                "value": "{{sid}}"
+              },
+              {
+                "key": "x-aws-waf-token",
+                "value": "{{waf_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{profile_url}}/api/v2/app/login_check",
+              "host": [
+                "{{profile_url}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "app",
+                "login_check"
+              ],
+              "query": [
+                {
+                  "key": "mobile",
+                  "value": "{{mobile}}"
+                }
+              ]
+            },
+            "description": "Check if mobile exists (IProfileApi / h.java)"
+          }
+        },
+        {
+          "name": "Send SMS OTP (v3)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "user-agent",
+                "value": "Swiggy-Android"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "accept",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "x-channel",
+                "value": "toing-app"
+              },
+              {
+                "key": "category",
+                "value": "food"
+              },
+              {
+                "key": "app-version",
+                "value": "4.122.0"
+              },
+              {
+                "key": "version-code",
+                "value": "1895"
+              },
+              {
+                "key": "os-version",
+                "value": "17"
+              },
+              {
+                "key": "pl-version",
+                "value": "148"
+              },
+              {
+                "key": "latitude",
+                "value": "{{lat}}"
+              },
+              {
+                "key": "longitude",
+                "value": "{{lng}}"
+              },
+              {
+                "key": "tid",
+                "value": "{{tid}}"
+              },
+              {
+                "key": "sid",
+                "value": "{{sid}}"
+              },
+              {
+                "key": "x-aws-waf-token",
+                "value": "{{waf_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{profile_url}}/api/v3/app/sms_otp",
+              "host": [
+                "{{profile_url}}"
+              ],
+              "path": [
+                "api",
+                "v3",
+                "app",
+                "sms_otp"
+              ],
+              "query": [
+                {
+                  "key": "mobile",
+                  "value": "{{mobile}}"
+                }
+              ]
+            },
+            "description": "Send SMS OTP; returns fresh tid & sid in response headers (IRequestOtpApi)"
+          }
+        },
+        {
+          "name": "Send WhatsApp OTP (v3)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "user-agent",
+                "value": "Swiggy-Android"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "accept",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "x-channel",
+                "value": "toing-app"
+              },
+              {
+                "key": "category",
+                "value": "food"
+              },
+              {
+                "key": "app-version",
+                "value": "4.122.0"
+              },
+              {
+                "key": "version-code",
+                "value": "1895"
+              },
+              {
+                "key": "os-version",
+                "value": "17"
+              },
+              {
+                "key": "pl-version",
+                "value": "148"
+              },
+              {
+                "key": "latitude",
+                "value": "{{lat}}"
+              },
+              {
+                "key": "longitude",
+                "value": "{{lng}}"
+              },
+              {
+                "key": "tid",
+                "value": "{{tid}}"
+              },
+              {
+                "key": "sid",
+                "value": "{{sid}}"
+              },
+              {
+                "key": "x-aws-waf-token",
+                "value": "{{waf_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{profile_url}}/api/v3/app/whatsapp_otp",
+              "host": [
+                "{{profile_url}}"
+              ],
+              "path": [
+                "api",
+                "v3",
+                "app",
+                "whatsapp_otp"
+              ]
+            },
+            "description": "Send OTP via WhatsApp (IRequestOtpApi)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mobile\": \"{{mobile}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Request Call Verification (v3)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "user-agent",
+                "value": "Swiggy-Android"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "accept",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "x-channel",
+                "value": "toing-app"
+              },
+              {
+                "key": "category",
+                "value": "food"
+              },
+              {
+                "key": "app-version",
+                "value": "4.122.0"
+              },
+              {
+                "key": "version-code",
+                "value": "1895"
+              },
+              {
+                "key": "os-version",
+                "value": "17"
+              },
+              {
+                "key": "pl-version",
+                "value": "148"
+              },
+              {
+                "key": "latitude",
+                "value": "{{lat}}"
+              },
+              {
+                "key": "longitude",
+                "value": "{{lng}}"
+              },
+              {
+                "key": "tid",
+                "value": "{{tid}}"
+              },
+              {
+                "key": "sid",
+                "value": "{{sid}}"
+              },
+              {
+                "key": "x-aws-waf-token",
+                "value": "{{waf_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{profile_url}}/api/v3/app/request_call_verification",
+              "host": [
+                "{{profile_url}}"
+              ],
+              "path": [
+                "api",
+                "v3",
+                "app",
+                "request_call_verification"
+              ]
+            },
+            "description": "Trigger call-based OTP verification (IRequestOtpApi)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mobile\": \"{{mobile}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Verify OTP & Login (v3)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "user-agent",
+                "value": "Swiggy-Android"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "accept",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "x-channel",
+                "value": "toing-app"
+              },
+              {
+                "key": "category",
+                "value": "food"
+              },
+              {
+                "key": "app-version",
+                "value": "4.122.0"
+              },
+              {
+                "key": "version-code",
+                "value": "1895"
+              },
+              {
+                "key": "os-version",
+                "value": "17"
+              },
+              {
+                "key": "pl-version",
+                "value": "148"
+              },
+              {
+                "key": "latitude",
+                "value": "{{lat}}"
+              },
+              {
+                "key": "longitude",
+                "value": "{{lng}}"
+              },
+              {
+                "key": "tid",
+                "value": "{{tid}}"
+              },
+              {
+                "key": "sid",
+                "value": "{{sid}}"
+              },
+              {
+                "key": "x-aws-waf-token",
+                "value": "{{waf_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{profile_url}}/api/v3/app/login/verify",
+              "host": [
+                "{{profile_url}}"
+              ],
+              "path": [
+                "api",
+                "v3",
+                "app",
+                "login",
+                "verify"
+              ],
+              "query": [
+                {
+                  "key": "otp_source",
+                  "value": "Sms-manual"
+                }
+              ]
+            },
+            "description": "Verify OTP and obtain authenticated tid JWT (IOtpVerifyApi)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mobile\": \"{{mobile}}\",\n  \"otp\": \"123456\",\n  \"deviceId\": \"{{device_id}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Signup (v3)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "user-agent",
+                "value": "Swiggy-Android"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "accept",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "x-channel",
+                "value": "toing-app"
+              },
+              {
+                "key": "category",
+                "value": "food"
+              },
+              {
+                "key": "app-version",
+                "value": "4.122.0"
+              },
+              {
+                "key": "version-code",
+                "value": "1895"
+              },
+              {
+                "key": "os-version",
+                "value": "17"
+              },
+              {
+                "key": "pl-version",
+                "value": "148"
+              },
+              {
+                "key": "latitude",
+                "value": "{{lat}}"
+              },
+              {
+                "key": "longitude",
+                "value": "{{lng}}"
+              },
+              {
+                "key": "tid",
+                "value": "{{tid}}"
+              },
+              {
+                "key": "sid",
+                "value": "{{sid}}"
+              },
+              {
+                "key": "x-aws-waf-token",
+                "value": "{{waf_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{profile_url}}/api/v3/app/signup",
+              "host": [
+                "{{profile_url}}"
+              ],
+              "path": [
+                "api",
+                "v3",
+                "app",
+                "signup"
+              ]
+            },
+            "description": "Register new user after OTP (ISignUpApi)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mobile\": \"{{mobile}}\",\n  \"name\": \"User\",\n  \"email\": \"user@example.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Refresh Token (Ozone)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "user-agent",
+                "value": "Swiggy-Android"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "accept",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "x-channel",
+                "value": "toing-app"
+              },
+              {
+                "key": "category",
+                "value": "food"
+              },
+              {
+                "key": "app-version",
+                "value": "4.122.0"
+              },
+              {
+                "key": "version-code",
+                "value": "1895"
+              },
+              {
+                "key": "os-version",
+                "value": "17"
+              },
+              {
+                "key": "pl-version",
+                "value": "148"
+              },
+              {
+                "key": "latitude",
+                "value": "{{lat}}"
+              },
+              {
+                "key": "longitude",
+                "value": "{{lng}}"
+              },
+              {
+                "key": "tid",
+                "value": "{{tid}}"
+              },
+              {
+                "key": "sid",
+                "value": "{{sid}}"
+              },
+              {
+                "key": "x-aws-waf-token",
+                "value": "{{waf_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{profile_url}}/v1/token/refresh",
+              "host": [
+                "{{profile_url}}"
+              ],
+              "path": [
+                "v1",
+                "token",
+                "refresh"
+              ]
+            },
+            "description": "Refresh session token (IOzoneApi)",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Sign In With TID (Ozone)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "user-agent",
+                "value": "Swiggy-Android"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "accept",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "x-channel",
+                "value": "toing-app"
+              },
+              {
+                "key": "category",
+                "value": "food"
+              },
+              {
+                "key": "app-version",
+                "value": "4.122.0"
+              },
+              {
+                "key": "version-code",
+                "value": "1895"
+              },
+              {
+                "key": "os-version",
+                "value": "17"
+              },
+              {
+                "key": "pl-version",
+                "value": "148"
+              },
+              {
+                "key": "latitude",
+                "value": "{{lat}}"
+              },
+              {
+                "key": "longitude",
+                "value": "{{lng}}"
+              },
+              {
+                "key": "tid",
+                "value": "{{tid}}"
+              },
+              {
+                "key": "sid",
+                "value": "{{sid}}"
+              },
+              {
+                "key": "x-aws-waf-token",
+                "value": "{{waf_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{profile_url}}/v1/accounts/signInWithTID",
+              "host": [
+                "{{profile_url}}"
+              ],
+              "path": [
+                "v1",
+                "accounts",
+                "signInWithTID"
+              ]
+            },
+            "description": "Sign in using existing TID (IOzoneApi)",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "user-agent",
+                "value": "Swiggy-Android"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "accept",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "x-channel",
+                "value": "toing-app"
+              },
+              {
+                "key": "category",
+                "value": "food"
+              },
+              {
+                "key": "app-version",
+                "value": "4.122.0"
+              },
+              {
+                "key": "version-code",
+                "value": "1895"
+              },
+              {
+                "key": "os-version",
+                "value": "17"
+              },
+              {
+                "key": "pl-version",
+                "value": "148"
+              },
+              {
+                "key": "latitude",
+                "value": "{{lat}}"
+              },
+              {
+                "key": "longitude",
+                "value": "{{lng}}"
+              },
+              {
+                "key": "tid",
+                "value": "{{tid}}"
+              },
+              {
+                "key": "sid",
+                "value": "{{sid}}"
+              },
+              {
+                "key": "x-aws-waf-token",
+                "value": "{{waf_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{profile_url}}/api/v1/app/logout",
+              "host": [
+                "{{profile_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "app",
+                "logout"
+              ]
+            },
+            "description": "Invalidate session (h.java)",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. User Profile & Addresses",
+      "item": [
+        {
+          "name": "Get User Profile (v4)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "user-agent",
+                "value": "Swiggy-Android"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "accept",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "x-channel",
+                "value": "toing-app"
+              },
+              {
+                "key": "category",
+                "value": "food"
+              },
+              {
+                "key": "app-version",
+                "value": "4.122.0"
+              },
+              {
+                "key": "version-code",
+                "value": "1895"
+              },
+              {
+                "key": "os-version",
+                "value": "17"
+              },
+              {
+                "key": "pl-version",
+                "value": "148"
+              },
+              {
+                "key": "latitude",
+                "value": "{{lat}}"
+              },
+              {
+                "key": "longitude",
+                "value": "{{lng}}"
+              },
+              {
+                "key": "tid",
+                "value": "{{tid}}"
+              },
+              {
+                "key": "sid",
+                "value": "{{sid}}"
+              },
+              {
+                "key": "x-aws-waf-token",
+                "value": "{{waf_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{profile_url}}/api/v4/user/profile",
+              "host": [
+                "{{profile_url}}"
+              ],
+              "path": [
+                "api",
+                "v4",
+                "user",
+                "profile"
+              ],
+              "query": [
+                {
+                  "key": "silentSession",
+                  "value": "false"
+                },
+                {
+                  "key": "optionalKeys",
+                  "value": ""
+                }
+              ]
+            },
+            "description": "Fetch user profile (IProfileApi)"
+          }
+        },
+        {
+          "name": "Update User Profile",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "user-agent",
+                "value": "Swiggy-Android"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "accept",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "x-channel",
+                "value": "toing-app"
+              },
+              {
+                "key": "category",
+                "value": "food"
+              },
+              {
+                "key": "app-version",
+                "value": "4.122.0"
+              },
+              {
+                "key": "version-code",
+                "value": "1895"
+              },
+              {
+                "key": "os-version",
+                "value": "17"
+              },
+              {
+                "key": "pl-version",
+                "value": "148"
+              },
+              {
+                "key": "latitude",
+                "value": "{{lat}}"
+              },
+              {
+                "key": "longitude",
+                "value": "{{lng}}"
+              },
+              {
+                "key": "tid",
+                "value": "{{tid}}"
+              },
+              {
+                "key": "sid",
+                "value": "{{sid}}"
+              },
+              {
+                "key": "x-aws-waf-token",
+                "value": "{{waf_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{profile_url}}/api/v1/user/profile",
+              "host": [
+                "{{profile_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "user",
+                "profile"
+              ]
+            },
+            "description": "Update user profile (h.java)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"User\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Verify Mobile Update OTP",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "user-agent",
+                "value": "Swiggy-Android"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "accept",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "x-channel",
+                "value": "toing-app"
+              },
+              {
+                "key": "category",
+                "value": "food"
+              },
+              {
+                "key": "app-version",
+                "value": "4.122.0"
+              },
+              {
+                "key": "version-code",
+                "value": "1895"
+              },
+              {
+                "key": "os-version",
+                "value": "17"
+              },
+              {
+                "key": "pl-version",
+                "value": "148"
+              },
+              {
+                "key": "latitude",
+                "value": "{{lat}}"
+              },
+              {
+                "key": "longitude",
+                "value": "{{lng}}"
+              },
+              {
+                "key": "tid",
+                "value": "{{tid}}"
+              },
+              {
+                "key": "sid",
+                "value": "{{sid}}"
+              },
+              {
+                "key": "x-aws-waf-token",
+                "value": "{{waf_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{profile_url}}/api/v1/user/mobile/otpverify",
+              "host": [
+                "{{profile_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "user",
+                "mobile",
+                "otpverify"
+              ]
+            },
+            "description": "Verify updated mobile (h.java)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mobile\": \"{{mobile}}\",\n  \"otp\": \"123456\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Get User Consent",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "user-agent",
+                "value": "Swiggy-Android"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "accept",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "x-channel",
+                "value": "toing-app"
+              },
+              {
+                "key": "category",
+                "value": "food"
+              },
+              {
+                "key": "app-version",
+                "value": "4.122.0"
+              },
+              {
+                "key": "version-code",
+                "value": "1895"
+              },
+              {
+                "key": "os-version",
+                "value": "17"
+              },
+              {
+                "key": "pl-version",
+                "value": "148"
+              },
+              {
+                "key": "latitude",
+                "value": "{{lat}}"
+              },
+              {
+                "key": "longitude",
+                "value": "{{lng}}"
+              },
+              {
+                "key": "tid",
+                "value": "{{tid}}"
+              },
+              {
+                "key": "sid",
+                "value": "{{sid}}"
+              },
+              {
+                "key": "x-aws-waf-token",
+                "value": "{{waf_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{profile_url}}/api/v1/getUserConsent",
+              "host": [
+                "{{profile_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "getUserConsent"
+              ]
+            },
+            "description": "Fetch consent preferences (IUserConsentAPI)"
+          }
+        },
+        {
+          "name": "Update User Consent",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "user-agent",
+                "value": "Swiggy-Android"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "accept",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "x-channel",
+                "value": "toing-app"
+              },
+              {
+                "key": "category",
+                "value": "food"
+              },
+              {
+                "key": "app-version",
+                "value": "4.122.0"
+              },
+              {
+                "key": "version-code",
+                "value": "1895"
+              },
+              {
+                "key": "os-version",
+                "value": "17"
+              },
+              {
+                "key": "pl-version",
+                "value": "148"
+              },
+              {
+                "key": "latitude",
+                "value": "{{lat}}"
+              },
+              {
+                "key": "longitude",
+                "value": "{{lng}}"
+              },
+              {
+                "key": "tid",
+                "value": "{{tid}}"
+              },
+              {
+                "key": "sid",
+                "value": "{{sid}}"
+              },
+              {
+                "key": "x-aws-waf-token",
+                "value": "{{waf_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{profile_url}}/api/v1/userConsent",
+              "host": [
+                "{{profile_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "userConsent"
+              ]
+            },
+            "description": "Update consent preferences (IUserConsentAPI)",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "List All Addresses (v1)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "user-agent",
+                "value": "Swiggy-Android"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "accept",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "x-channel",
+                "value": "toing-app"
+              },
+              {
+                "key": "category",
+                "value": "food"
+              },
+              {
+                "key": "app-version",
+                "value": "4.122.0"
+              },
+              {
+                "key": "version-code",
+                "value": "1895"
+              },
+              {
+                "key": "os-version",
+                "value": "17"
+              },
+              {
+                "key": "pl-version",
+                "value": "148"
+              },
+              {
+                "key": "latitude",
+                "value": "{{lat}}"
+              },
+              {
+                "key": "longitude",
+                "value": "{{lng}}"
+              },
+              {
+                "key": "tid",
+                "value": "{{tid}}"
+              },
+              {
+                "key": "sid",
+                "value": "{{sid}}"
+              },
+              {
+                "key": "x-aws-waf-token",
+                "value": "{{waf_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{maps_url}}/addresses/v1/all",
+              "host": [
+                "{{maps_url}}"
+              ],
+              "path": [
+                "addresses",
+                "v1",
+                "all"
+              ],
+              "query": [
+                {
+                  "key": "client_id",
+                  "value": "android-consumer-app"
+                }
+              ]
+            },
+            "description": "Get all saved addresses (IAddressMapsJsonApi)"
+          }
+        },
+        {
+          "name": "Create Address (v1)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "user-agent",
+                "value": "Swiggy-Android"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "accept",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "x-channel",
+                "value": "toing-app"
+              },
+              {
+                "key": "category",
+                "value": "food"
+              },
+              {
+                "key": "app-version",
+                "value": "4.122.0"
+              },
+              {
+                "key": "version-code",
+                "value": "1895"
+              },
+              {
+                "key": "os-version",
+                "value": "17"
+              },
+              {
+                "key": "pl-version",
+                "value": "148"
+              },
+              {
+                "key": "latitude",
+                "value": "{{lat}}"
+              },
+              {
+                "key": "longitude",
+                "value": "{{lng}}"
+              },
+              {
+                "key": "tid",
+                "value": "{{tid}}"
+              },
+              {
+                "key": "sid",
+                "value": "{{sid}}"
+              },
+              {
+                "key": "x-aws-waf-token",
+                "value": "{{waf_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{maps_url}}/addresses/v1",
+              "host": [
+                "{{maps_url}}"
+              ],
+              "path": [
+                "addresses",
+                "v1"
+              ]
+            },
+            "description": "Add new address (IAddressMapsJsonApi)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"address_line\": \"Flat 4B\",\n  \"lat\": \"{{lat}}\",\n  \"lng\": \"{{lng}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Update Address (v1)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "user-agent",
+                "value": "Swiggy-Android"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "accept",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "x-channel",
+                "value": "toing-app"
+              },
+              {
+                "key": "category",
+                "value": "food"
+              },
+              {
+                "key": "app-version",
+                "value": "4.122.0"
+              },
+              {
+                "key": "version-code",
+                "value": "1895"
+              },
+              {
+                "key": "os-version",
+                "value": "17"
+              },
+              {
+                "key": "pl-version",
+                "value": "148"
+              },
+              {
+                "key": "latitude",
+                "value": "{{lat}}"
+              },
+              {
+                "key": "longitude",
+                "value": "{{lng}}"
+              },
+              {
+                "key": "tid",
+                "value": "{{tid}}"
+              },
+              {
+                "key": "sid",
+                "value": "{{sid}}"
+              },
+              {
+                "key": "x-aws-waf-token",
+                "value": "{{waf_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{maps_url}}/addresses/v1",
+              "host": [
+                "{{maps_url}}"
+              ],
+              "path": [
+                "addresses",
+                "v1"
+              ]
+            },
+            "description": "Update address (IAddressMapsJsonApi)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"\",\n  \"address_line\": \"Flat 4B\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Recommend Address (Reverse Geocode)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "user-agent",
+                "value": "Swiggy-Android"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "accept",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "x-channel",
+                "value": "toing-app"
+              },
+              {
+                "key": "category",
+                "value": "food"
+              },
+              {
+                "key": "app-version",
+                "value": "4.122.0"
+              },
+              {
+                "key": "version-code",
+                "value": "1895"
+              },
+              {
+                "key": "os-version",
+                "value": "17"
+              },
+              {
+                "key": "pl-version",
+                "value": "148"
+              },
+              {
+                "key": "latitude",
+                "value": "{{lat}}"
+              },
+              {
+                "key": "longitude",
+                "value": "{{lng}}"
+              },
+              {
+                "key": "tid",
+                "value": "{{tid}}"
+              },
+              {
+                "key": "sid",
+                "value": "{{sid}}"
+              },
+              {
+                "key": "x-aws-waf-token",
+                "value": "{{waf_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{maps_url}}/address/recommend",
+              "host": [
+                "{{maps_url}}"
+              ],
+              "path": [
+                "address",
+                "recommend"
+              ],
+              "query": [
+                {
+                  "key": "lat",
+                  "value": "{{lat}}"
+                },
+                {
+                  "key": "lng",
+                  "value": "{{lng}}"
+                }
+              ]
+            },
+            "description": "Reverse geocode lat/lng (IRecommendsApi)"
+          }
+        },
+        {
+          "name": "Place Autocomplete",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "user-agent",
+                "value": "Swiggy-Android"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "accept",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "x-channel",
+                "value": "toing-app"
+              },
+              {
+                "key": "category",
+                "value": "food"
+              },
+              {
+                "key": "app-version",
+                "value": "4.122.0"
+              },
+              {
+                "key": "version-code",
+                "value": "1895"
+              },
+              {
+                "key": "os-version",
+                "value": "17"
+              },
+              {
+                "key": "pl-version",
+                "value": "148"
+              },
+              {
+                "key": "latitude",
+                "value": "{{lat}}"
+              },
+              {
+                "key": "longitude",
+                "value": "{{lng}}"
+              },
+              {
+                "key": "tid",
+                "value": "{{tid}}"
+              },
+              {
+                "key": "sid",
+                "value": "{{sid}}"
+              },
+              {
+                "key": "x-aws-waf-token",
+                "value": "{{waf_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{maps_url}}/place/autocomplete",
+              "host": [
+                "{{maps_url}}"
+              ],
+              "path": [
+                "place",
+                "autocomplete"
+              ],
+              "query": [
+                {
+                  "key": "input",
+                  "value": "Banjara Hills"
+                }
+              ]
+            },
+            "description": "Search places (ISwiggyPlacesSearchAPI)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Referral & Rewards",
+      "item": [
+        {
+          "name": "Reveal / Claim Referral Offer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "user-agent",
+                "value": "Swiggy-Android"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "accept",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "x-channel",
+                "value": "toing-app"
+              },
+              {
+                "key": "category",
+                "value": "food"
+              },
+              {
+                "key": "app-version",
+                "value": "4.122.0"
+              },
+              {
+                "key": "version-code",
+                "value": "1895"
+              },
+              {
+                "key": "os-version",
+                "value": "17"
+              },
+              {
+                "key": "pl-version",
+                "value": "148"
+              },
+              {
+                "key": "latitude",
+                "value": "{{lat}}"
+              },
+              {
+                "key": "longitude",
+                "value": "{{lng}}"
+              },
+              {
+                "key": "tid",
+                "value": "{{tid}}"
+              },
+              {
+                "key": "sid",
+                "value": "{{sid}}"
+              },
+              {
+                "key": "x-aws-waf-token",
+                "value": "{{waf_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{profile_url}}/api/v1/referral/reveal",
+              "host": [
+                "{{profile_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "referral",
+                "reveal"
+              ]
+            },
+            "description": "Claim referral reward (IGiftRevealApi)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"campaign_id\": \"ToingCampaign\",\n  \"referral_code\": \"113CEF81\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Referral Intrigue",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "user-agent",
+                "value": "Swiggy-Android"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "accept",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "x-channel",
+                "value": "toing-app"
+              },
+              {
+                "key": "category",
+                "value": "food"
+              },
+              {
+                "key": "app-version",
+                "value": "4.122.0"
+              },
+              {
+                "key": "version-code",
+                "value": "1895"
+              },
+              {
+                "key": "os-version",
+                "value": "17"
+              },
+              {
+                "key": "pl-version",
+                "value": "148"
+              },
+              {
+                "key": "latitude",
+                "value": "{{lat}}"
+              },
+              {
+                "key": "longitude",
+                "value": "{{lng}}"
+              },
+              {
+                "key": "tid",
+                "value": "{{tid}}"
+              },
+              {
+                "key": "sid",
+                "value": "{{sid}}"
+              },
+              {
+                "key": "x-aws-waf-token",
+                "value": "{{waf_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{profile_url}}/api/v1/referral/intrigue",
+              "host": [
+                "{{profile_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "referral",
+                "intrigue"
+              ]
+            },
+            "description": "Pre-reveal referral intrigue (IGiftIntrigueApi)",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Check Referral Eligibility",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "user-agent",
+                "value": "Swiggy-Android"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "accept",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "x-channel",
+                "value": "toing-app"
+              },
+              {
+                "key": "category",
+                "value": "food"
+              },
+              {
+                "key": "app-version",
+                "value": "4.122.0"
+              },
+              {
+                "key": "version-code",
+                "value": "1895"
+              },
+              {
+                "key": "os-version",
+                "value": "17"
+              },
+              {
+                "key": "pl-version",
+                "value": "148"
+              },
+              {
+                "key": "latitude",
+                "value": "{{lat}}"
+              },
+              {
+                "key": "longitude",
+                "value": "{{lng}}"
+              },
+              {
+                "key": "tid",
+                "value": "{{tid}}"
+              },
+              {
+                "key": "sid",
+                "value": "{{sid}}"
+              },
+              {
+                "key": "x-aws-waf-token",
+                "value": "{{waf_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{profile_url}}/api/v1/referrer/check",
+              "host": [
+                "{{profile_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "referrer",
+                "check"
+              ]
+            },
+            "description": "Check eligibility (IReferralApi)"
+          }
+        },
+        {
+          "name": "Referral Landing (v2)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "user-agent",
+                "value": "Swiggy-Android"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "accept",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "x-channel",
+                "value": "toing-app"
+              },
+              {
+                "key": "category",
+                "value": "food"
+              },
+              {
+                "key": "app-version",
+                "value": "4.122.0"
+              },
+              {
+                "key": "version-code",
+                "value": "1895"
+              },
+              {
+                "key": "os-version",
+                "value": "17"
+              },
+              {
+                "key": "pl-version",
+                "value": "148"
+              },
+              {
+                "key": "latitude",
+                "value": "{{lat}}"
+              },
+              {
+                "key": "longitude",
+                "value": "{{lng}}"
+              },
+              {
+                "key": "tid",
+                "value": "{{tid}}"
+              },
+              {
+                "key": "sid",
+                "value": "{{sid}}"
+              },
+              {
+                "key": "x-aws-waf-token",
+                "value": "{{waf_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{profile_url}}/api/v2/referrer/landing",
+              "host": [
+                "{{profile_url}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "referrer",
+                "landing"
+              ]
+            },
+            "description": "Referral landing screen data (IReferralApi)",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Renew Expiry Coupon",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "user-agent",
+                "value": "Swiggy-Android"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "accept",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "x-channel",
+                "value": "toing-app"
+              },
+              {
+                "key": "category",
+                "value": "food"
+              },
+              {
+                "key": "app-version",
+                "value": "4.122.0"
+              },
+              {
+                "key": "version-code",
+                "value": "1895"
+              },
+              {
+                "key": "os-version",
+                "value": "17"
+              },
+              {
+                "key": "pl-version",
+                "value": "148"
+              },
+              {
+                "key": "latitude",
+                "value": "{{lat}}"
+              },
+              {
+                "key": "longitude",
+                "value": "{{lng}}"
+              },
+              {
+                "key": "tid",
+                "value": "{{tid}}"
+              },
+              {
+                "key": "sid",
+                "value": "{{sid}}"
+              },
+              {
+                "key": "x-aws-waf-token",
+                "value": "{{waf_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{profile_url}}/api/v1/referral/validity",
+              "host": [
+                "{{profile_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "referral",
+                "validity"
+              ]
+            },
+            "description": "Renew referral coupon validity (IReferralApi)",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Assign Scratch Card",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "user-agent",
+                "value": "Swiggy-Android"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "accept",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "x-channel",
+                "value": "toing-app"
+              },
+              {
+                "key": "category",
+                "value": "food"
+              },
+              {
+                "key": "app-version",
+                "value": "4.122.0"
+              },
+              {
+                "key": "version-code",
+                "value": "1895"
+              },
+              {
+                "key": "os-version",
+                "value": "17"
+              },
+              {
+                "key": "pl-version",
+                "value": "148"
+              },
+              {
+                "key": "latitude",
+                "value": "{{lat}}"
+              },
+              {
+                "key": "longitude",
+                "value": "{{lng}}"
+              },
+              {
+                "key": "tid",
+                "value": "{{tid}}"
+              },
+              {
+                "key": "sid",
+                "value": "{{sid}}"
+              },
+              {
+                "key": "x-aws-waf-token",
+                "value": "{{waf_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{disc_url}}/api/v1/scratch-card/assign",
+              "host": [
+                "{{disc_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "scratch-card",
+                "assign"
+              ]
+            },
+            "description": "Assign scratch card reward (IRewardOfferApi)",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Unlock Scratch Card",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "user-agent",
+                "value": "Swiggy-Android"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "accept",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "x-channel",
+                "value": "toing-app"
+              },
+              {
+                "key": "category",
+                "value": "food"
+              },
+              {
+                "key": "app-version",
+                "value": "4.122.0"
+              },
+              {
+                "key": "version-code",
+                "value": "1895"
+              },
+              {
+                "key": "os-version",
+                "value": "17"
+              },
+              {
+                "key": "pl-version",
+                "value": "148"
+              },
+              {
+                "key": "latitude",
+                "value": "{{lat}}"
+              },
+              {
+                "key": "longitude",
+                "value": "{{lng}}"
+              },
+              {
+                "key": "tid",
+                "value": "{{tid}}"
+              },
+              {
+                "key": "sid",
+                "value": "{{sid}}"
+              },
+              {
+                "key": "x-aws-waf-token",
+                "value": "{{waf_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{disc_url}}/api/v1/scratch-card/unlock",
+              "host": [
+                "{{disc_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "scratch-card",
+                "unlock"
+              ]
+            },
+            "description": "Unlock scratch card reward (IRewardOfferApi)",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Post-Signup Gift Landing",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "user-agent",
+                "value": "Swiggy-Android"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "accept",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "x-channel",
+                "value": "toing-app"
+              },
+              {
+                "key": "category",
+                "value": "food"
+              },
+              {
+                "key": "app-version",
+                "value": "4.122.0"
+              },
+              {
+                "key": "version-code",
+                "value": "1895"
+              },
+              {
+                "key": "os-version",
+                "value": "17"
+              },
+              {
+                "key": "pl-version",
+                "value": "148"
+              },
+              {
+                "key": "latitude",
+                "value": "{{lat}}"
+              },
+              {
+                "key": "longitude",
+                "value": "{{lng}}"
+              },
+              {
+                "key": "tid",
+                "value": "{{tid}}"
+              },
+              {
+                "key": "sid",
+                "value": "{{sid}}"
+              },
+              {
+                "key": "x-aws-waf-token",
+                "value": "{{waf_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{disc_url}}/api/v1/landing-page/POST_SIGNUP",
+              "host": [
+                "{{disc_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "landing-page",
+                "POST_SIGNUP"
+              ]
+            },
+            "description": "Post-signup reward page (IGiftRevealPostSignupApi)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Food, Restaurants & Menu",
+      "item": [
+        {
+          "name": "App Launch (v2)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "user-agent",
+                "value": "Swiggy-Android"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "accept",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "x-channel",
+                "value": "toing-app"
+              },
+              {
+                "key": "category",
+                "value": "food"
+              },
+              {
+                "key": "app-version",
+                "value": "4.122.0"
+              },
+              {
+                "key": "version-code",
+                "value": "1895"
+              },
+              {
+                "key": "os-version",
+                "value": "17"
+              },
+              {
+                "key": "pl-version",
+                "value": "148"
+              },
+              {
+                "key": "latitude",
+                "value": "{{lat}}"
+              },
+              {
+                "key": "longitude",
+                "value": "{{lng}}"
+              },
+              {
+                "key": "tid",
+                "value": "{{tid}}"
+              },
+              {
+                "key": "sid",
+                "value": "{{sid}}"
+              },
+              {
+                "key": "x-aws-waf-token",
+                "value": "{{waf_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{disc_url}}/api/v2/launch",
+              "host": [
+                "{{disc_url}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "launch"
+              ]
+            },
+            "description": "Initial app launch discovery payload",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lat\": \"{{lat}}\",\n  \"lng\": \"{{lng}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Home Discovery (v2 JSON)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "user-agent",
+                "value": "Swiggy-Android"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "accept",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "x-channel",
+                "value": "toing-app"
+              },
+              {
+                "key": "category",
+                "value": "food"
+              },
+              {
+                "key": "app-version",
+                "value": "4.122.0"
+              },
+              {
+                "key": "version-code",
+                "value": "1895"
+              },
+              {
+                "key": "os-version",
+                "value": "17"
+              },
+              {
+                "key": "pl-version",
+                "value": "148"
+              },
+              {
+                "key": "latitude",
+                "value": "{{lat}}"
+              },
+              {
+                "key": "longitude",
+                "value": "{{lng}}"
+              },
+              {
+                "key": "tid",
+                "value": "{{tid}}"
+              },
+              {
+                "key": "sid",
+                "value": "{{sid}}"
+              },
+              {
+                "key": "x-aws-waf-token",
+                "value": "{{waf_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{disc_url}}/api/v2/home/json",
+              "host": [
+                "{{disc_url}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "home",
+                "json"
+              ],
+              "query": [
+                {
+                  "key": "lat",
+                  "value": "{{lat}}"
+                },
+                {
+                  "key": "lng",
+                  "value": "{{lng}}"
+                }
+              ]
+            },
+            "description": "Home feed restaurants & widgets (IDiscoveryJsonApi)"
+          }
+        },
+        {
+          "name": "Search Restaurants & Dishes (v3 JSON)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "user-agent",
+                "value": "Swiggy-Android"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "accept",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "x-channel",
+                "value": "toing-app"
+              },
+              {
+                "key": "category",
+                "value": "food"
+              },
+              {
+                "key": "app-version",
+                "value": "4.122.0"
+              },
+              {
+                "key": "version-code",
+                "value": "1895"
+              },
+              {
+                "key": "os-version",
+                "value": "17"
+              },
+              {
+                "key": "pl-version",
+                "value": "148"
+              },
+              {
+                "key": "latitude",
+                "value": "{{lat}}"
+              },
+              {
+                "key": "longitude",
+                "value": "{{lng}}"
+              },
+              {
+                "key": "tid",
+                "value": "{{tid}}"
+              },
+              {
+                "key": "sid",
+                "value": "{{sid}}"
+              },
+              {
+                "key": "x-aws-waf-token",
+                "value": "{{waf_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{disc_url}}/api/v3/json/search/FOOD",
+              "host": [
+                "{{disc_url}}"
+              ],
+              "path": [
+                "api",
+                "v3",
+                "json",
+                "search",
+                "FOOD"
+              ]
+            },
+            "description": "Full search results (ISearchResultsJsonApi)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"biryani\",\n  \"lat\": \"{{lat}}\",\n  \"lng\": \"{{lng}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Auto-Suggest Search",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "user-agent",
+                "value": "Swiggy-Android"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "accept",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "x-channel",
+                "value": "toing-app"
+              },
+              {
+                "key": "category",
+                "value": "food"
+              },
+              {
+                "key": "app-version",
+                "value": "4.122.0"
+              },
+              {
+                "key": "version-code",
+                "value": "1895"
+              },
+              {
+                "key": "os-version",
+                "value": "17"
+              },
+              {
+                "key": "pl-version",
+                "value": "148"
+              },
+              {
+                "key": "latitude",
+                "value": "{{lat}}"
+              },
+              {
+                "key": "longitude",
+                "value": "{{lng}}"
+              },
+              {
+                "key": "tid",
+                "value": "{{tid}}"
+              },
+              {
+                "key": "sid",
+                "value": "{{sid}}"
+              },
+              {
+                "key": "x-aws-waf-token",
+                "value": "{{waf_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{disc_url}}/api/v1/json/auto-suggest/FOOD",
+              "host": [
+                "{{disc_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "json",
+                "auto-suggest",
+                "FOOD"
+              ]
+            },
+            "description": "Search autocomplete (ISearchSuggestionsJsonApi)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"bir\",\n  \"lat\": \"{{lat}}\",\n  \"lng\": \"{{lng}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Restaurant Menu (v2)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "user-agent",
+                "value": "Swiggy-Android"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "accept",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "x-channel",
+                "value": "toing-app"
+              },
+              {
+                "key": "category",
+                "value": "food"
+              },
+              {
+                "key": "app-version",
+                "value": "4.122.0"
+              },
+              {
+                "key": "version-code",
+                "value": "1895"
+              },
+              {
+                "key": "os-version",
+                "value": "17"
+              },
+              {
+                "key": "pl-version",
+                "value": "148"
+              },
+              {
+                "key": "latitude",
+                "value": "{{lat}}"
+              },
+              {
+                "key": "longitude",
+                "value": "{{lng}}"
+              },
+              {
+                "key": "tid",
+                "value": "{{tid}}"
+              },
+              {
+                "key": "sid",
+                "value": "{{sid}}"
+              },
+              {
+                "key": "x-aws-waf-token",
+                "value": "{{waf_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{disc_url}}/api/v2/menu/{{restaurant_id}}",
+              "host": [
+                "{{disc_url}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "menu",
+                "{{restaurant_id}}"
+              ]
+            },
+            "description": "Fetch restaurant menu (IMenuListingAPI)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lat\": \"{{lat}}\",\n  \"lng\": \"{{lng}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Dynamic Menu (v2)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "user-agent",
+                "value": "Swiggy-Android"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "accept",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "x-channel",
+                "value": "toing-app"
+              },
+              {
+                "key": "category",
+                "value": "food"
+              },
+              {
+                "key": "app-version",
+                "value": "4.122.0"
+              },
+              {
+                "key": "version-code",
+                "value": "1895"
+              },
+              {
+                "key": "os-version",
+                "value": "17"
+              },
+              {
+                "key": "pl-version",
+                "value": "148"
+              },
+              {
+                "key": "latitude",
+                "value": "{{lat}}"
+              },
+              {
+                "key": "longitude",
+                "value": "{{lng}}"
+              },
+              {
+                "key": "tid",
+                "value": "{{tid}}"
+              },
+              {
+                "key": "sid",
+                "value": "{{sid}}"
+              },
+              {
+                "key": "x-aws-waf-token",
+                "value": "{{waf_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{disc_url}}/api/v2/dynamicmenu/{{restaurant_id}}",
+              "host": [
+                "{{disc_url}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "dynamicmenu",
+                "{{restaurant_id}}"
+              ]
+            },
+            "description": "Fetch dynamic menu (IMenuListingAPI)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lat\": \"{{lat}}\",\n  \"lng\": \"{{lng}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Menu Search (JSON)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "user-agent",
+                "value": "Swiggy-Android"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "accept",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "x-channel",
+                "value": "toing-app"
+              },
+              {
+                "key": "category",
+                "value": "food"
+              },
+              {
+                "key": "app-version",
+                "value": "4.122.0"
+              },
+              {
+                "key": "version-code",
+                "value": "1895"
+              },
+              {
+                "key": "os-version",
+                "value": "17"
+              },
+              {
+                "key": "pl-version",
+                "value": "148"
+              },
+              {
+                "key": "latitude",
+                "value": "{{lat}}"
+              },
+              {
+                "key": "longitude",
+                "value": "{{lng}}"
+              },
+              {
+                "key": "tid",
+                "value": "{{tid}}"
+              },
+              {
+                "key": "sid",
+                "value": "{{sid}}"
+              },
+              {
+                "key": "x-aws-waf-token",
+                "value": "{{waf_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{disc_url}}/api/v1/menu/search/json",
+              "host": [
+                "{{disc_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "menu",
+                "search",
+                "json"
+              ]
+            },
+            "description": "Search within menu (IMenuListingAPI)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"restaurant_id\": \"{{restaurant_id}}\",\n  \"query\": \"burger\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Other Outlets",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "user-agent",
+                "value": "Swiggy-Android"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "accept",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "x-channel",
+                "value": "toing-app"
+              },
+              {
+                "key": "category",
+                "value": "food"
+              },
+              {
+                "key": "app-version",
+                "value": "4.122.0"
+              },
+              {
+                "key": "version-code",
+                "value": "1895"
+              },
+              {
+                "key": "os-version",
+                "value": "17"
+              },
+              {
+                "key": "pl-version",
+                "value": "148"
+              },
+              {
+                "key": "latitude",
+                "value": "{{lat}}"
+              },
+              {
+                "key": "longitude",
+                "value": "{{lng}}"
+              },
+              {
+                "key": "tid",
+                "value": "{{tid}}"
+              },
+              {
+                "key": "sid",
+                "value": "{{sid}}"
+              },
+              {
+                "key": "x-aws-waf-token",
+                "value": "{{waf_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{disc_url}}/api/v4/restaurant/otheroutlets/{{restaurant_id}}",
+              "host": [
+                "{{disc_url}}"
+              ],
+              "path": [
+                "api",
+                "v4",
+                "restaurant",
+                "otheroutlets",
+                "{{restaurant_id}}"
+              ]
+            },
+            "description": "Other outlets for restaurant (IOldOutletSelectorApi)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Cart & Checkout",
+      "item": [
+        {
+          "name": "Update Cart (v2)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "user-agent",
+                "value": "Swiggy-Android"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "accept",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "x-channel",
+                "value": "toing-app"
+              },
+              {
+                "key": "category",
+                "value": "food"
+              },
+              {
+                "key": "app-version",
+                "value": "4.122.0"
+              },
+              {
+                "key": "version-code",
+                "value": "1895"
+              },
+              {
+                "key": "os-version",
+                "value": "17"
+              },
+              {
+                "key": "pl-version",
+                "value": "148"
+              },
+              {
+                "key": "latitude",
+                "value": "{{lat}}"
+              },
+              {
+                "key": "longitude",
+                "value": "{{lng}}"
+              },
+              {
+                "key": "tid",
+                "value": "{{tid}}"
+              },
+              {
+                "key": "sid",
+                "value": "{{sid}}"
+              },
+              {
+                "key": "x-aws-waf-token",
+                "value": "{{waf_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{web_url}}/api/v2/cart/client/update",
+              "host": [
+                "{{web_url}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "cart",
+                "client",
+                "update"
+              ]
+            },
+            "description": "Sync cart & calculate bill/delivery/taxes (ICheckoutClientCartApi)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"restaurantId\": \"{{restaurant_id}}\",\n  \"cartItems\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Check Cart Totals (Guest/MRO)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "user-agent",
+                "value": "Swiggy-Android"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "accept",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "x-channel",
+                "value": "toing-app"
+              },
+              {
+                "key": "category",
+                "value": "food"
+              },
+              {
+                "key": "app-version",
+                "value": "4.122.0"
+              },
+              {
+                "key": "version-code",
+                "value": "1895"
+              },
+              {
+                "key": "os-version",
+                "value": "17"
+              },
+              {
+                "key": "pl-version",
+                "value": "148"
+              },
+              {
+                "key": "latitude",
+                "value": "{{lat}}"
+              },
+              {
+                "key": "longitude",
+                "value": "{{lng}}"
+              },
+              {
+                "key": "tid",
+                "value": "{{tid}}"
+              },
+              {
+                "key": "sid",
+                "value": "{{sid}}"
+              },
+              {
+                "key": "x-aws-waf-token",
+                "value": "{{waf_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{web_url}}/api/v2/cart/client/check_totals",
+              "host": [
+                "{{web_url}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "cart",
+                "client",
+                "check_totals"
+              ]
+            },
+            "description": "Check cart totals (ICheckoutClientCartApi)",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Flush Cart",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "user-agent",
+                "value": "Swiggy-Android"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "accept",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "x-channel",
+                "value": "toing-app"
+              },
+              {
+                "key": "category",
+                "value": "food"
+              },
+              {
+                "key": "app-version",
+                "value": "4.122.0"
+              },
+              {
+                "key": "version-code",
+                "value": "1895"
+              },
+              {
+                "key": "os-version",
+                "value": "17"
+              },
+              {
+                "key": "pl-version",
+                "value": "148"
+              },
+              {
+                "key": "latitude",
+                "value": "{{lat}}"
+              },
+              {
+                "key": "longitude",
+                "value": "{{lng}}"
+              },
+              {
+                "key": "tid",
+                "value": "{{tid}}"
+              },
+              {
+                "key": "sid",
+                "value": "{{sid}}"
+              },
+              {
+                "key": "x-aws-waf-token",
+                "value": "{{waf_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{web_url}}/api/v2/cart/client/flush",
+              "host": [
+                "{{web_url}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "cart",
+                "client",
+                "flush"
+              ]
+            },
+            "description": "Clear cart (apiServices/a.java)"
+          }
+        },
+        {
+          "name": "List Offers / Coupons (v2 JSON)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "user-agent",
+                "value": "Swiggy-Android"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "accept",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "x-channel",
+                "value": "toing-app"
+              },
+              {
+                "key": "category",
+                "value": "food"
+              },
+              {
+                "key": "app-version",
+                "value": "4.122.0"
+              },
+              {
+                "key": "version-code",
+                "value": "1895"
+              },
+              {
+                "key": "os-version",
+                "value": "17"
+              },
+              {
+                "key": "pl-version",
+                "value": "148"
+              },
+              {
+                "key": "latitude",
+                "value": "{{lat}}"
+              },
+              {
+                "key": "longitude",
+                "value": "{{lng}}"
+              },
+              {
+                "key": "tid",
+                "value": "{{tid}}"
+              },
+              {
+                "key": "sid",
+                "value": "{{sid}}"
+              },
+              {
+                "key": "x-aws-waf-token",
+                "value": "{{waf_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{disc_url}}/api/v2/offer/json",
+              "host": [
+                "{{disc_url}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "offer",
+                "json"
+              ],
+              "query": [
+                {
+                  "key": "lat",
+                  "value": "{{lat}}"
+                },
+                {
+                  "key": "lng",
+                  "value": "{{lng}}"
+                }
+              ]
+            },
+            "description": "Fetch available offers & coupons (IOfferV2API)"
+          }
+        },
+        {
+          "name": "Cross-Sell Items",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "user-agent",
+                "value": "Swiggy-Android"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "accept",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "x-channel",
+                "value": "toing-app"
+              },
+              {
+                "key": "category",
+                "value": "food"
+              },
+              {
+                "key": "app-version",
+                "value": "4.122.0"
+              },
+              {
+                "key": "version-code",
+                "value": "1895"
+              },
+              {
+                "key": "os-version",
+                "value": "17"
+              },
+              {
+                "key": "pl-version",
+                "value": "148"
+              },
+              {
+                "key": "latitude",
+                "value": "{{lat}}"
+              },
+              {
+                "key": "longitude",
+                "value": "{{lng}}"
+              },
+              {
+                "key": "tid",
+                "value": "{{tid}}"
+              },
+              {
+                "key": "sid",
+                "value": "{{sid}}"
+              },
+              {
+                "key": "x-aws-waf-token",
+                "value": "{{waf_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{disc_url}}/api/v1/json/layout-section/CROSS_SELL",
+              "host": [
+                "{{disc_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "json",
+                "layout-section",
+                "CROSS_SELL"
+              ]
+            },
+            "description": "Cart cross-sell recommendations (ICrossSellAPI)",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Orders & Payments",
+      "item": [
+        {
+          "name": "Confirm Order (v2)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "user-agent",
+                "value": "Swiggy-Android"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "accept",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "x-channel",
+                "value": "toing-app"
+              },
+              {
+                "key": "category",
+                "value": "food"
+              },
+              {
+                "key": "app-version",
+                "value": "4.122.0"
+              },
+              {
+                "key": "version-code",
+                "value": "1895"
+              },
+              {
+                "key": "os-version",
+                "value": "17"
+              },
+              {
+                "key": "pl-version",
+                "value": "148"
+              },
+              {
+                "key": "latitude",
+                "value": "{{lat}}"
+              },
+              {
+                "key": "longitude",
+                "value": "{{lng}}"
+              },
+              {
+                "key": "tid",
+                "value": "{{tid}}"
+              },
+              {
+                "key": "sid",
+                "value": "{{sid}}"
+              },
+              {
+                "key": "x-aws-waf-token",
+                "value": "{{waf_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{payments_url}}/api/v2/order/confirm",
+              "host": [
+                "{{payments_url}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "order",
+                "confirm"
+              ],
+              "query": [
+                {
+                  "key": "order_id",
+                  "value": "{{order_id}}"
+                },
+                {
+                  "key": "retry_attempt",
+                  "value": "0"
+                }
+              ]
+            },
+            "description": "Confirm order after payment (IPaymentApi)"
+          }
+        },
+        {
+          "name": "Juspay Auth Token (v3)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "user-agent",
+                "value": "Swiggy-Android"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "accept",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "x-channel",
+                "value": "toing-app"
+              },
+              {
+                "key": "category",
+                "value": "food"
+              },
+              {
+                "key": "app-version",
+                "value": "4.122.0"
+              },
+              {
+                "key": "version-code",
+                "value": "1895"
+              },
+              {
+                "key": "os-version",
+                "value": "17"
+              },
+              {
+                "key": "pl-version",
+                "value": "148"
+              },
+              {
+                "key": "latitude",
+                "value": "{{lat}}"
+              },
+              {
+                "key": "longitude",
+                "value": "{{lng}}"
+              },
+              {
+                "key": "tid",
+                "value": "{{tid}}"
+              },
+              {
+                "key": "sid",
+                "value": "{{sid}}"
+              },
+              {
+                "key": "x-aws-waf-token",
+                "value": "{{waf_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{payments_url}}/api/v3/juspay/get-customer-auth-token",
+              "host": [
+                "{{payments_url}}"
+              ],
+              "path": [
+                "api",
+                "v3",
+                "juspay",
+                "get-customer-auth-token"
+              ]
+            },
+            "description": "Get Juspay SDK auth token (IPaymentV2Api)"
+          }
+        },
+        {
+          "name": "Confirm Transaction Callback",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "user-agent",
+                "value": "Swiggy-Android"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "accept",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "x-channel",
+                "value": "toing-app"
+              },
+              {
+                "key": "category",
+                "value": "food"
+              },
+              {
+                "key": "app-version",
+                "value": "4.122.0"
+              },
+              {
+                "key": "version-code",
+                "value": "1895"
+              },
+              {
+                "key": "os-version",
+                "value": "17"
+              },
+              {
+                "key": "pl-version",
+                "value": "148"
+              },
+              {
+                "key": "latitude",
+                "value": "{{lat}}"
+              },
+              {
+                "key": "longitude",
+                "value": "{{lng}}"
+              },
+              {
+                "key": "tid",
+                "value": "{{tid}}"
+              },
+              {
+                "key": "sid",
+                "value": "{{sid}}"
+              },
+              {
+                "key": "x-aws-waf-token",
+                "value": "{{waf_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{payments_url}}/api/v1/payment/presentation/client/callback/confirmTransaction",
+              "host": [
+                "{{payments_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "payment",
+                "presentation",
+                "client",
+                "callback",
+                "confirmTransaction"
+              ]
+            },
+            "description": "Juspay/UPI transaction callback (IDashPaymentApi)",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Order History (JSON)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "user-agent",
+                "value": "Swiggy-Android"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "accept",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "x-channel",
+                "value": "toing-app"
+              },
+              {
+                "key": "category",
+                "value": "food"
+              },
+              {
+                "key": "app-version",
+                "value": "4.122.0"
+              },
+              {
+                "key": "version-code",
+                "value": "1895"
+              },
+              {
+                "key": "os-version",
+                "value": "17"
+              },
+              {
+                "key": "pl-version",
+                "value": "148"
+              },
+              {
+                "key": "latitude",
+                "value": "{{lat}}"
+              },
+              {
+                "key": "longitude",
+                "value": "{{lng}}"
+              },
+              {
+                "key": "tid",
+                "value": "{{tid}}"
+              },
+              {
+                "key": "sid",
+                "value": "{{sid}}"
+              },
+              {
+                "key": "x-aws-waf-token",
+                "value": "{{waf_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{web_url}}/api/v1/json/account/orders",
+              "host": [
+                "{{web_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "json",
+                "account",
+                "orders"
+              ],
+              "query": [
+                {
+                  "key": "order_count",
+                  "value": "10"
+                },
+                {
+                  "key": "order_id",
+                  "value": ""
+                }
+              ]
+            },
+            "description": "Fetch order history (IOrderHistoryJsonAPI)"
+          }
+        },
+        {
+          "name": "Live Track Order (v2 JSON)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "user-agent",
+                "value": "Swiggy-Android"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "accept",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "x-channel",
+                "value": "toing-app"
+              },
+              {
+                "key": "category",
+                "value": "food"
+              },
+              {
+                "key": "app-version",
+                "value": "4.122.0"
+              },
+              {
+                "key": "version-code",
+                "value": "1895"
+              },
+              {
+                "key": "os-version",
+                "value": "17"
+              },
+              {
+                "key": "pl-version",
+                "value": "148"
+              },
+              {
+                "key": "latitude",
+                "value": "{{lat}}"
+              },
+              {
+                "key": "longitude",
+                "value": "{{lng}}"
+              },
+              {
+                "key": "tid",
+                "value": "{{tid}}"
+              },
+              {
+                "key": "sid",
+                "value": "{{sid}}"
+              },
+              {
+                "key": "x-aws-waf-token",
+                "value": "{{waf_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{disc_url}}/api/v2/json/track/card",
+              "host": [
+                "{{disc_url}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "json",
+                "track",
+                "card"
+              ]
+            },
+            "description": "Live order tracking card (track/v4/api/c.java)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"order_id\": \"{{order_id}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Poll Tracking Widgets",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "user-agent",
+                "value": "Swiggy-Android"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "accept",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "x-channel",
+                "value": "toing-app"
+              },
+              {
+                "key": "category",
+                "value": "food"
+              },
+              {
+                "key": "app-version",
+                "value": "4.122.0"
+              },
+              {
+                "key": "version-code",
+                "value": "1895"
+              },
+              {
+                "key": "os-version",
+                "value": "17"
+              },
+              {
+                "key": "pl-version",
+                "value": "148"
+              },
+              {
+                "key": "latitude",
+                "value": "{{lat}}"
+              },
+              {
+                "key": "longitude",
+                "value": "{{lng}}"
+              },
+              {
+                "key": "tid",
+                "value": "{{tid}}"
+              },
+              {
+                "key": "sid",
+                "value": "{{sid}}"
+              },
+              {
+                "key": "x-aws-waf-token",
+                "value": "{{waf_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{disc_url}}/api/v1/json/poll-widgets",
+              "host": [
+                "{{disc_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "json",
+                "poll-widgets"
+              ]
+            },
+            "description": "Poll tracking widgets (track/v4/api/c.java)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"order_id\": \"{{order_id}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Cancel Order",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "user-agent",
+                "value": "Swiggy-Android"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "accept",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "x-channel",
+                "value": "toing-app"
+              },
+              {
+                "key": "category",
+                "value": "food"
+              },
+              {
+                "key": "app-version",
+                "value": "4.122.0"
+              },
+              {
+                "key": "version-code",
+                "value": "1895"
+              },
+              {
+                "key": "os-version",
+                "value": "17"
+              },
+              {
+                "key": "pl-version",
+                "value": "148"
+              },
+              {
+                "key": "latitude",
+                "value": "{{lat}}"
+              },
+              {
+                "key": "longitude",
+                "value": "{{lng}}"
+              },
+              {
+                "key": "tid",
+                "value": "{{tid}}"
+              },
+              {
+                "key": "sid",
+                "value": "{{sid}}"
+              },
+              {
+                "key": "x-aws-waf-token",
+                "value": "{{waf_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{web_url}}/v1/cancel-only/order/{{order_id}}",
+              "host": [
+                "{{web_url}}"
+              ],
+              "path": [
+                "v1",
+                "cancel-only",
+                "order",
+                "{{order_id}}"
+              ]
+            },
+            "description": "Cancel order (ICancelOnlyApi)",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Refund Status",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "user-agent",
+                "value": "Swiggy-Android"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "accept",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "x-channel",
+                "value": "toing-app"
+              },
+              {
+                "key": "category",
+                "value": "food"
+              },
+              {
+                "key": "app-version",
+                "value": "4.122.0"
+              },
+              {
+                "key": "version-code",
+                "value": "1895"
+              },
+              {
+                "key": "os-version",
+                "value": "17"
+              },
+              {
+                "key": "pl-version",
+                "value": "148"
+              },
+              {
+                "key": "latitude",
+                "value": "{{lat}}"
+              },
+              {
+                "key": "longitude",
+                "value": "{{lng}}"
+              },
+              {
+                "key": "tid",
+                "value": "{{tid}}"
+              },
+              {
+                "key": "sid",
+                "value": "{{sid}}"
+              },
+              {
+                "key": "x-aws-waf-token",
+                "value": "{{waf_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{payments_url}}/checkout-service/external/order/{{order_id}}/refundStatus",
+              "host": [
+                "{{payments_url}}"
+              ],
+              "path": [
+                "checkout-service",
+                "external",
+                "order",
+                "{{order_id}}",
+                "refundStatus"
+              ]
+            },
+            "description": "Check refund status (IRefundDetailsApi)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "7. App Config, Notifications & Support",
+      "item": [
+        {
+          "name": "App Settings / Config",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "user-agent",
+                "value": "Swiggy-Android"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "accept",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "x-channel",
+                "value": "toing-app"
+              },
+              {
+                "key": "category",
+                "value": "food"
+              },
+              {
+                "key": "app-version",
+                "value": "4.122.0"
+              },
+              {
+                "key": "version-code",
+                "value": "1895"
+              },
+              {
+                "key": "os-version",
+                "value": "17"
+              },
+              {
+                "key": "pl-version",
+                "value": "148"
+              },
+              {
+                "key": "latitude",
+                "value": "{{lat}}"
+              },
+              {
+                "key": "longitude",
+                "value": "{{lng}}"
+              },
+              {
+                "key": "tid",
+                "value": "{{tid}}"
+              },
+              {
+                "key": "sid",
+                "value": "{{sid}}"
+              },
+              {
+                "key": "x-aws-waf-token",
+                "value": "{{waf_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{profile_url}}/api/v1/config/settings",
+              "host": [
+                "{{profile_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "config",
+                "settings"
+              ]
+            },
+            "description": "Fetch app config (ISettingsApi)",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Pre-Launch Config",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "user-agent",
+                "value": "Swiggy-Android"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "accept",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "x-channel",
+                "value": "toing-app"
+              },
+              {
+                "key": "category",
+                "value": "food"
+              },
+              {
+                "key": "app-version",
+                "value": "4.122.0"
+              },
+              {
+                "key": "version-code",
+                "value": "1895"
+              },
+              {
+                "key": "os-version",
+                "value": "17"
+              },
+              {
+                "key": "pl-version",
+                "value": "148"
+              },
+              {
+                "key": "latitude",
+                "value": "{{lat}}"
+              },
+              {
+                "key": "longitude",
+                "value": "{{lng}}"
+              },
+              {
+                "key": "tid",
+                "value": "{{tid}}"
+              },
+              {
+                "key": "sid",
+                "value": "{{sid}}"
+              },
+              {
+                "key": "x-aws-waf-token",
+                "value": "{{waf_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{disc_url}}/api/v1/config/preLaunch",
+              "host": [
+                "{{disc_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "config",
+                "preLaunch"
+              ]
+            },
+            "description": "Pre-launch config (IPreLaunchAPI)",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Location Based Features (Serviceability)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "user-agent",
+                "value": "Swiggy-Android"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "accept",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "x-channel",
+                "value": "toing-app"
+              },
+              {
+                "key": "category",
+                "value": "food"
+              },
+              {
+                "key": "app-version",
+                "value": "4.122.0"
+              },
+              {
+                "key": "version-code",
+                "value": "1895"
+              },
+              {
+                "key": "os-version",
+                "value": "17"
+              },
+              {
+                "key": "pl-version",
+                "value": "148"
+              },
+              {
+                "key": "latitude",
+                "value": "{{lat}}"
+              },
+              {
+                "key": "longitude",
+                "value": "{{lng}}"
+              },
+              {
+                "key": "tid",
+                "value": "{{tid}}"
+              },
+              {
+                "key": "sid",
+                "value": "{{sid}}"
+              },
+              {
+                "key": "x-aws-waf-token",
+                "value": "{{waf_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{disc_url}}/api/v1/location_based_features",
+              "host": [
+                "{{disc_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "location_based_features"
+              ],
+              "query": [
+                {
+                  "key": "lat",
+                  "value": "{{lat}}"
+                },
+                {
+                  "key": "lng",
+                  "value": "{{lng}}"
+                }
+              ]
+            },
+            "description": "Check serviceability & features (ILocationBasedFeatureAPI)"
+          }
+        },
+        {
+          "name": "Fetch Notifications",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "user-agent",
+                "value": "Swiggy-Android"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "accept",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "x-channel",
+                "value": "toing-app"
+              },
+              {
+                "key": "category",
+                "value": "food"
+              },
+              {
+                "key": "app-version",
+                "value": "4.122.0"
+              },
+              {
+                "key": "version-code",
+                "value": "1895"
+              },
+              {
+                "key": "os-version",
+                "value": "17"
+              },
+              {
+                "key": "pl-version",
+                "value": "148"
+              },
+              {
+                "key": "latitude",
+                "value": "{{lat}}"
+              },
+              {
+                "key": "longitude",
+                "value": "{{lng}}"
+              },
+              {
+                "key": "tid",
+                "value": "{{tid}}"
+              },
+              {
+                "key": "sid",
+                "value": "{{sid}}"
+              },
+              {
+                "key": "x-aws-waf-token",
+                "value": "{{waf_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{disc_url}}/api/v2/fetchNotification",
+              "host": [
+                "{{disc_url}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "fetchNotification"
+              ]
+            },
+            "description": "In-app notifications (nudgeFramework)"
+          }
+        },
+        {
+          "name": "Register Push Device",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "user-agent",
+                "value": "Swiggy-Android"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "accept",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "x-channel",
+                "value": "toing-app"
+              },
+              {
+                "key": "category",
+                "value": "food"
+              },
+              {
+                "key": "app-version",
+                "value": "4.122.0"
+              },
+              {
+                "key": "version-code",
+                "value": "1895"
+              },
+              {
+                "key": "os-version",
+                "value": "17"
+              },
+              {
+                "key": "pl-version",
+                "value": "148"
+              },
+              {
+                "key": "latitude",
+                "value": "{{lat}}"
+              },
+              {
+                "key": "longitude",
+                "value": "{{lng}}"
+              },
+              {
+                "key": "tid",
+                "value": "{{tid}}"
+              },
+              {
+                "key": "sid",
+                "value": "{{sid}}"
+              },
+              {
+                "key": "x-aws-waf-token",
+                "value": "{{waf_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{spns_url}}/analytics/transactional/device/add/",
+              "host": [
+                "{{spns_url}}"
+              ],
+              "path": [
+                "analytics",
+                "transactional",
+                "device",
+                "add",
+                ""
+              ]
+            },
+            "description": "Register FCM device token (ISpnsApi)",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Device Fingerprint (TnS)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "user-agent",
+                "value": "Swiggy-Android"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "accept",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "x-channel",
+                "value": "toing-app"
+              },
+              {
+                "key": "category",
+                "value": "food"
+              },
+              {
+                "key": "app-version",
+                "value": "4.122.0"
+              },
+              {
+                "key": "version-code",
+                "value": "1895"
+              },
+              {
+                "key": "os-version",
+                "value": "17"
+              },
+              {
+                "key": "pl-version",
+                "value": "148"
+              },
+              {
+                "key": "latitude",
+                "value": "{{lat}}"
+              },
+              {
+                "key": "longitude",
+                "value": "{{lng}}"
+              },
+              {
+                "key": "tid",
+                "value": "{{tid}}"
+              },
+              {
+                "key": "sid",
+                "value": "{{sid}}"
+              },
+              {
+                "key": "x-aws-waf-token",
+                "value": "{{waf_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{tns_url}}/api/fraudnabuse/v1/fact/device-session/fingerprint",
+              "host": [
+                "{{tns_url}}"
+              ],
+              "path": [
+                "api",
+                "fraudnabuse",
+                "v1",
+                "fact",
+                "device-session",
+                "fingerprint"
+              ]
+            },
+            "description": "Fraud & abuse device fingerprint (IFnaApi)",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Help Conversations (v4)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "user-agent",
+                "value": "Swiggy-Android"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "accept",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "x-channel",
+                "value": "toing-app"
+              },
+              {
+                "key": "category",
+                "value": "food"
+              },
+              {
+                "key": "app-version",
+                "value": "4.122.0"
+              },
+              {
+                "key": "version-code",
+                "value": "1895"
+              },
+              {
+                "key": "os-version",
+                "value": "17"
+              },
+              {
+                "key": "pl-version",
+                "value": "148"
+              },
+              {
+                "key": "latitude",
+                "value": "{{lat}}"
+              },
+              {
+                "key": "longitude",
+                "value": "{{lng}}"
+              },
+              {
+                "key": "tid",
+                "value": "{{tid}}"
+              },
+              {
+                "key": "sid",
+                "value": "{{sid}}"
+              },
+              {
+                "key": "x-aws-waf-token",
+                "value": "{{waf_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{web_url}}/api/v4/help/conversations",
+              "host": [
+                "{{web_url}}"
+              ],
+              "path": [
+                "api",
+                "v4",
+                "help",
+                "conversations"
+              ],
+              "query": [
+                {
+                  "key": "conversationStatus",
+                  "value": "open"
+                }
+              ]
+            },
+            "description": "Customer support conversations (IChatV2Api)"
+          }
+        },
+        {
+          "name": "Help Issues",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "user-agent",
+                "value": "Swiggy-Android"
+              },
+              {
+                "key": "content-type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "accept",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "key": "x-channel",
+                "value": "toing-app"
+              },
+              {
+                "key": "category",
+                "value": "food"
+              },
+              {
+                "key": "app-version",
+                "value": "4.122.0"
+              },
+              {
+                "key": "version-code",
+                "value": "1895"
+              },
+              {
+                "key": "os-version",
+                "value": "17"
+              },
+              {
+                "key": "pl-version",
+                "value": "148"
+              },
+              {
+                "key": "latitude",
+                "value": "{{lat}}"
+              },
+              {
+                "key": "longitude",
+                "value": "{{lng}}"
+              },
+              {
+                "key": "tid",
+                "value": "{{tid}}"
+              },
+              {
+                "key": "sid",
+                "value": "{{sid}}"
+              },
+              {
+                "key": "x-aws-waf-token",
+                "value": "{{waf_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{web_url}}/api/v2/help/issues",
+              "host": [
+                "{{web_url}}"
+              ],
+              "path": [
+                "api",
+                "v2",
+                "help",
+                "issues"
+              ]
+            },
+            "description": "Support issues list (IOrderHelpAPI)"
+          }
+        }
+      ]
+    }
+  ]
+}

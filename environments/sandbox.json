@@ -1,0 +1,90 @@
+{
+  "id": "official-toing-env",
+  "name": "Official Toing App (in.swiggy.android.toing v4.122.0)",
+  "values": [
+    {
+      "key": "profile_url",
+      "value": "https://profile.swiggy.com",
+      "enabled": true
+    },
+    {
+      "key": "disc_url",
+      "value": "https://disc.swiggy.com",
+      "enabled": true
+    },
+    {
+      "key": "maps_url",
+      "value": "https://maps.swiggy.com",
+      "enabled": true
+    },
+    {
+      "key": "payments_url",
+      "value": "https://payments.swiggy.com",
+      "enabled": true
+    },
+    {
+      "key": "web_url",
+      "value": "https://www.swiggy.com",
+      "enabled": true
+    },
+    {
+      "key": "tns_url",
+      "value": "https://tns.swiggy.com",
+      "enabled": true
+    },
+    {
+      "key": "spns_url",
+      "value": "https://spns.swiggy.com",
+      "enabled": true
+    },
+    {
+      "key": "tid",
+      "value": "",
+      "type": "secret",
+      "enabled": true
+    },
+    {
+      "key": "sid",
+      "value": "",
+      "type": "secret",
+      "enabled": true
+    },
+    {
+      "key": "waf_token",
+      "value": "",
+      "type": "secret",
+      "enabled": true
+    },
+    {
+      "key": "device_id",
+      "value": "747adecfbad99360",
+      "enabled": true
+    },
+    {
+      "key": "mobile",
+      "value": "9876543210",
+      "enabled": true
+    },
+    {
+      "key": "lat",
+      "value": "24.8086069",
+      "enabled": true
+    },
+    {
+      "key": "lng",
+      "value": "84.0882489",
+      "enabled": true
+    },
+    {
+      "key": "restaurant_id",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "key": "order_id",
+      "value": "",
+      "enabled": true
+    }
+  ],
+  "_postman_variable_scope": "environment"
+}
